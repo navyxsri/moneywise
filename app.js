@@ -145,6 +145,20 @@
           h('button', { class: 'btn btn-ghost', type: 'button', onclick: loadDemo, text: 'Load Demo Data' }))));
     }
 
+    // Premium 3D-inspired welcome panel. The finance data and existing views remain unchanged.
+    root.append(h('section', { class: 'mw-hero3d', 'aria-label': 'MoneyWise overview' },
+      h('div', { class: 'mw-hero-copy' },
+        h('div', { class: 'mw-eyebrow' }, h('span', { class: 'mw-live-dot' }), ' YOUR MONEY, IN MOTION'),
+        h('h2', { text: 'Make every rupee', }),
+        h('h2', { class: 'mw-gradient-text', text: 'move with purpose.' }),
+        h('p', { text: 'A clearer view of what comes in, what goes out, and what you’re building next.' }),
+        h('button', { class: 'btn mw-hero-btn', type: 'button', onclick: () => go('add') }, icon('plus', 17), ' Add transaction')),
+      h('div', { class: 'mw-orbit-scene', 'aria-hidden': 'true' },
+        h('div', { class: 'mw-orbit mw-orbit-one' }), h('div', { class: 'mw-orbit mw-orbit-two' }),
+        h('div', { class: 'mw-coin' }, h('span', { class: 'mw-coin-symbol', text: '₹' }), h('span', { class: 'mw-coin-caption', text: 'MONEYWISE' })),
+        h('div', { class: 'mw-float-card mw-float-top' }, h('span', { text: '✦' }), h('b', { text: 'Save smarter' })),
+        h('div', { class: 'mw-float-card mw-float-bottom' }, h('span', { text: '↗' }), h('b', { text: 'Grow steadily' })))));
+
     root.append(h('section', { class: 'stat-grid', 'aria-label': 'Summary' },
       h('div', { class: 'stat stat-balance' }, h('span', { class: 'stat-ico' }, icon('wallet', 20)), h('div', { class: 'stat-label', text: 'Current Balance' }), h('div', { class: 'stat-value', id: 'balance', text: money(t.balance) }),
         h('div', { class: 'stat-sub', text: t.balance < 0 ? 'You’ve spent more than you received' : 'Money received − money spent' })),
